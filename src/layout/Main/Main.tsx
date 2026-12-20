@@ -83,7 +83,6 @@ const Photo = styled.img`
   width: 100%;
   object-fit: cover;
   object-position: center 42%;
-  transition: height 90ms linear;
 `;
 
 const HeroShade = styled.div`
@@ -103,7 +102,6 @@ const HeroCopy = styled.div`
   box-sizing: border-box;
   color: #fffefa;
   text-align: center;
-  transition: transform 90ms linear;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
 `;
 
