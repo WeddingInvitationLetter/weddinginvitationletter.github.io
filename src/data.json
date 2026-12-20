@@ -1,23 +1,23 @@
 {
   "greeting": {
-    "title": "신랑 이름 💍 권민정\n결혼합니다!",
+    "title": "ㅇㅇㅇ 💍 ㅇㅇㅇ\n결혼합니다!",
     "date": "2027-02-12T12:30:00+09:00",
     "message": "서로에게 소중한 사람이 된 두 사람이\n이제 부부로서 첫걸음을 내딛습니다.\n\n귀한 걸음으로 축복해 주시면\n큰 기쁨으로 간직하겠습니다.",
     "host": {
       "groom": {
-        "name": "신랑 이름",
+        "name": "ㅇㅇㅇ",
         "relation": "아들",
         "parents": [
-          { "relation": "아버지", "name": "신랑 아버지" },
-          { "relation": "어머니", "name": "신랑 어머니" }
+          { "relation": "아버지", "name": "ㅇㅇㅇ" },
+          { "relation": "어머니", "name": "ㅇㅇㅇ" }
         ]
       },
       "bride": {
-        "name": "권민정",
+        "name": "ㅇㅇㅇ",
         "relation": "딸",
         "parents": [
-          { "relation": "아버지", "name": "권오선" },
-          { "relation": "어머니", "name": "강은선" }
+          { "relation": "아버지", "name": "ㅇㅇㅇ" },
+          { "relation": "어머니", "name": "ㅇㅇㅇ" }
         ]
       }
     },

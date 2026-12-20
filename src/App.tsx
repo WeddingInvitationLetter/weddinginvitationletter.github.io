@@ -35,7 +35,7 @@ function App() {
     if (!isTransitioning) return;
 
     const revealFrame = window.requestAnimationFrame(() => setHasEntered(true));
-    const timeoutId = window.setTimeout(() => setIsIntroVisible(false), 1100);
+    const timeoutId = window.setTimeout(() => setIsIntroVisible(false), 1250);
     return () => {
       window.cancelAnimationFrame(revealFrame);
       window.clearTimeout(timeoutId);
@@ -109,7 +109,7 @@ function App() {
 const InvitationPage = styled.div<{ $isRevealed: boolean }>`
   opacity: ${(props) => (props.$isRevealed ? 1 : 0)};
   transform: ${(props) => (props.$isRevealed ? 'none' : 'translateY(18px)')};
-  transition: opacity 700ms ease, transform 700ms ease;
+  transition: opacity 1100ms ease, transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
 `;
 
 export default App;

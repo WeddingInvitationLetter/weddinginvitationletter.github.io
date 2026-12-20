@@ -47,7 +47,7 @@ const Main = () => {
           style={{ height: `max(420px, calc(min(100svh, 900px) - ${scrollProgress * 250}px))` }}
         />
         <HeroShade />
-        <HeroCopy style={{ transform: `translateY(-${scrollProgress * 28}px)` }}>
+        <HeroCopy>
           <Eyebrow>WE ARE GETTING MARRIED</Eyebrow>
           <Title>결혼합니다</Title>
           <Names>{greeting.host.groom.name} <span>·</span> {greeting.host.bride.name}</Names>
@@ -73,11 +73,16 @@ const Hero = styled.section`
 
 const PhotoStage = styled.div`
   position: relative;
+  height: min(100svh, 900px);
+  min-height: 420px;
   overflow: hidden;
 `;
 
 const Photo = styled.img`
-  position: relative;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
   display: block;
   width: 100%;
