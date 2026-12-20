@@ -1,6 +1,6 @@
 {
   "greeting": {
-    "title": "신랑 이름 💍 신부 이름\n결혼합니다!",
+    "title": "신랑 이름 💍 권민정\n결혼합니다!",
     "message": "서로에게 소중한 사람이 된 두 사람이\n이제 부부로서 첫걸음을 내딛습니다.\n\n귀한 걸음으로 축복해 주시면\n큰 기쁨으로 간직하겠습니다.",
     "host": {
       "groom": {
@@ -12,24 +12,24 @@
         ]
       },
       "bride": {
-        "name": "신부 이름",
+        "name": "권민정",
         "relation": "딸",
         "parents": [
-          { "relation": "아버지", "name": "신부 아버지" },
-          { "relation": "어머니", "name": "신부 어머니" }
+          { "relation": "아버지", "name": "권오선" },
+          { "relation": "어머니", "name": "강은선" }
         ]
       }
     },
-    "eventDetail": "예식 날짜와 시간\n예식장 이름"
+    "eventDetail": "2026년 2월 12일 12:30 \n소피텔 앰배서더 서울 페메종"
   },
   "hostInfo": [],
   "mapInfo": {
-    "address1": "예식장 이름",
-    "address2": "예식장 주소를 입력해 주세요.",
-    "naverMap": "",
-    "kakaoMap": "",
-    "lat": 37.5665,
-    "lon": 126.978
+    "address1": "소피텔 앰배서더 서울 페메종",
+    "address2": "서울 송파구 잠실로 209 소피텔 앰배서더 서울 호텔 & 서비스드 레지던스 4층",
+    "naverMap": "https://naver.me/Fw7iHmIw",
+    "kakaoMap": "https://map.kakao.com/place/543863516",
+    "lat": 37.513330,
+    "lon": 127.100280
   },
   "locationInfo": [],
   "emojis": ["❤️", "💛", "💌", "🥹", "🥳", "🤍", "✨", "💍", "💒", "💕"]
