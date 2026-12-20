@@ -44,7 +44,7 @@ const Main = () => {
         <Photo
           src={mainImg}
           alt="웨딩 촬영 중인 신랑과 신부"
-          style={{ height: `max(360px, calc(76svh - ${scrollProgress * 250}px))` }}
+          style={{ height: `max(420px, calc(min(100svh, 900px) - ${scrollProgress * 250}px))` }}
         />
         <HeroShade />
         <HeroCopy style={{ transform: `translateY(-${scrollProgress * 28}px)` }}>
@@ -98,7 +98,7 @@ const HeroCopy = styled.div`
   position: absolute;
   z-index: 2;
   right: 24px;
-  bottom: 42px;
+  bottom: calc(34px + env(safe-area-inset-bottom, 0px));
   left: 24px;
   box-sizing: border-box;
   color: #fffefa;
