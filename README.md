@@ -20,7 +20,7 @@ npm run dev
 - `public/thumbnail.jpg`: 카카오톡 등에서 공유할 대표 이미지
 - `index.html`: 페이지 제목과 공유 미리보기 정보
 
-카카오 지도를 표시하려면 `.env` 파일을 만들고 다음 값을 설정하세요. 키가 없으면 안내 문구가 표시되고 나머지 페이지는 실행됩니다.
+카카오 지도를 로컬에서 표시하려면 `.env` 파일을 만들고 다음 값을 설정하세요. GitHub Pages에 올릴 때는 저장소의 **Settings → Secrets and variables → Actions → Variables**에 `VITE_APP_KAKAOMAP_JAVASCRIPT_KEY` 이름으로 JavaScript 키를 추가합니다. 키가 없으면 안내 문구가 표시되고 나머지 페이지는 실행됩니다.
 
 ```dotenv
 VITE_APP_KAKAOMAP_JAVASCRIPT_KEY=카카오_JavaScript_키
