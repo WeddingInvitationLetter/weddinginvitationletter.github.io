@@ -105,7 +105,7 @@ function App() {
 
 const InvitationPage = styled.div<{ $isRevealed: boolean }>`
   opacity: ${(props) => (props.$isRevealed ? 1 : 0)};
-  transform: ${(props) => (props.$isRevealed ? 'translateY(0)' : 'translateY(18px)')};
+  transform: ${(props) => (props.$isRevealed ? 'none' : 'translateY(18px)')};
   transition: opacity 700ms ease, transform 700ms ease;
 `;
 

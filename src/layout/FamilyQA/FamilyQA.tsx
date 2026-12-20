@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
+import { createPortal } from 'react-dom';
 
 const FamilyQA = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,7 +34,7 @@ const FamilyQA = () => {
         </OpenButton>
       </Section>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <Backdrop role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setIsOpen(false);
         }}>
@@ -48,12 +49,14 @@ const FamilyQA = () => {
             <QuestionText>가족들과 조용히 예식을 올리기로 한 이유는 무엇인가요?</QuestionText>
             <AnswerLabel>A.</AnswerLabel>
             <Answer>
-              저희에게 가장 소중한 가족들과 한자리에 모여 서로의 마음을 나누고,
-              감사의 인사를 가까이 전하고 싶어 가족식으로 준비했습니다.
+              저희 두 사람이 새 출발의 첫걸음을 내딛습니다. 고마운 분들을 모시고
+              기쁨을 나누는 것이 도리이지만 가족들과 함께하는 조용한 결혼식을 올립니다.
+              함께 모시지 못한 점 깊은 양해를 구합니다. 앞으로 함께 걸어갈 저희의 시작을
+              축복해주시면 행복하게 잘 사는 모습으로 보답하겠습니다.
             </Answer>
-            <Signature>두 사람의 마음을 담아</Signature>
           </Dialog>
-        </Backdrop>
+        </Backdrop>,
+        document.body,
       )}
     </>
   );
@@ -203,11 +206,4 @@ const Answer = styled.p`
   font-size: 0.9rem;
   line-height: 2;
   word-break: keep-all;
-`;
-
-const Signature = styled.p`
-  margin: 26px 0 0;
-  color: #92786d;
-  font-family: HSSanTokki20-Regular, serif;
-  font-size: 1rem;
 `;

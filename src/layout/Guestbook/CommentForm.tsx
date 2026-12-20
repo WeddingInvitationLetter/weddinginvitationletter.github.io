@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import {
-  limitToLast,
   onValue,
-  orderByChild,
   push,
-  query,
   ref,
 } from 'firebase/database';
 import { signInAnonymously } from 'firebase/auth';
 import { firebaseAuth, firebaseConfigured, realtimeDb } from '../../firebase.ts';
-
-type Message = { id: string; name: string; message: string; createdAt: number };
 
 const emailConfig = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -24,32 +19,21 @@ const CommentForm = () => {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messageCount, setMessageCount] = useState<number | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState('');
 
   useEffect(() => {
     if (!realtimeDb) return;
 
-    const messagesQuery = query(
-      ref(realtimeDb, 'guestbook'),
-      orderByChild('createdAt'),
-      limitToLast(100),
-    );
-
     return onValue(
-      messagesQuery,
+      ref(realtimeDb, 'guestbook'),
       (snapshot) => {
-        const next: Message[] = [];
-        snapshot.forEach((child) => {
-          const value = child.val() as Omit<Message, 'id'>;
-          if (child.key && value?.name && value?.message && value?.createdAt) {
-            next.push({ id: child.key, ...value });
-          }
-        });
-        setMessages(next.sort((a, b) => b.createdAt - a.createdAt));
+        let count = 0;
+        snapshot.forEach(() => { count += 1; });
+        setMessageCount(count);
       },
-      () => setStatus('방명록을 불러오지 못했습니다. Firebase 설정과 데이터베이스 규칙을 확인해 주세요.'),
+      () => setMessageCount(null),
     );
   }, []);
 
@@ -115,15 +99,11 @@ const CommentForm = () => {
     }
   };
 
-  const isFirebaseReady = firebaseConfigured && Boolean(realtimeDb);
-  const readyMessage = isFirebaseReady
-    ? emailConfigured
-      ? '등록한 메시지는 모든 방문자에게 보이며 신랑·신부에게 이메일로 전달됩니다.'
-      : '등록한 메시지는 모든 방문자에게 표시됩니다. 이메일 알림 설정은 아직 필요합니다.'
-    : '이름과 메시지를 입력할 수 있습니다. 등록을 위해서는 Firebase 설정이 필요합니다.';
-
   return (
     <>
+      {messageCount !== null && (
+        <MessageCount aria-live="polite">지금까지 {messageCount}개의 축하 메시지가 남겨졌어요.</MessageCount>
+      )}
       <FormWrapper onSubmit={handleSubmit}>
         <NameInput
           placeholder="이름"
@@ -155,21 +135,7 @@ const CommentForm = () => {
           {isSending ? '등록 중…' : '등록'}
         </SubmitButton>
       </FormWrapper>
-      <Status role="status">
-        {status ||
-          readyMessage}
-      </Status>
-      <MessageList aria-live="polite">
-        {messages.map((item) => (
-          <MessageItem key={item.id}>
-            <MessageHeading>
-              {item.name}
-              <MessageDate>{new Date(item.createdAt).toLocaleDateString('ko-KR')}</MessageDate>
-            </MessageHeading>
-            <MessageText>{item.message}</MessageText>
-          </MessageItem>
-        ))}
-      </MessageList>
+      {status && <Status role="status">{status}</Status>}
     </>
   );
 };
@@ -241,31 +207,11 @@ const Status = styled.p`
   font-size: 0.8rem;
 `;
 
-const MessageList = styled.div`
-  width: 100%;
-`;
-
-const MessageItem = styled.article`
-  padding: 12px 4px;
-  border-bottom: 1px solid #eadfdd;
-`;
-
-const MessageHeading = styled.div`
-  display: flex;
-  justify-content: space-between;
-  font-weight: 600;
-`;
-
-const MessageDate = styled.span`
-  color: #948985;
-  font-size: 0.8rem;
-  font-weight: 400;
-`;
-
-const MessageText = styled.p`
-  margin: 6px 0 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+const MessageCount = styled.p`
+  margin: 0 0 14px;
+  color: #92786d;
+  font-size: 0.82rem;
+  text-align: center;
 `;
 
 export default CommentForm;
