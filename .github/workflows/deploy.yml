@@ -30,7 +30,7 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          VITE_APP_KAKAOMAP_JAVASCRIPT_KEY: ${{ vars.VITE_APP_KAKAOMAP_JAVASCRIPT_KEY }}
+          VITE_APP_KAKAOMAP_JAVASCRIPT_KEY: ${{ vars.VITE_APP_KAKAOMAP_JAVASCRIPT_KEY || secrets.VITE_APP_KAKAOMAP_JAVASCRIPT_KEY }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
