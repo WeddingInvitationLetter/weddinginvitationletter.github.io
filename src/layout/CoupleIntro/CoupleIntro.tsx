@@ -5,23 +5,36 @@ import bridePhoto from '@/assets/images/03.jpg';
 
 const CoupleIntro = () => {
   const { groom, bride } = data.greeting.host;
+  const profiles = [
+    {
+      role: 'GROOM',
+      name: groom.name,
+      description: '느리지만 확실한 사람. 한 번 마음먹으면 끝까지 가고 필요한 순간에 늘 먼저 서 있는 사람과 평생을 함께하려 합니다.',
+      photo: groomPhoto,
+      alt: '신랑 웨딩 사진',
+    },
+    {
+      role: 'BRIDE',
+      name: bride.name,
+      description: '웃음이 먼저인 사람. 지나가는 하루도 이야기로 만들고 사소한 것에 기뻐할 줄 아는 사람과 평생을 함께하려 합니다.',
+      photo: bridePhoto,
+      alt: '신부 웨딩 사진',
+    },
+  ];
 
   return (
     <Section aria-labelledby="couple-intro-title">
-      <Eyebrow>THE TWO OF US</Eyebrow>
-      <Title id="couple-intro-title">함께 걸어갈 두 사람</Title>
-      <Lead>서로의 하루에 가장 가까운 사람이 되어<br />새로운 시작을 맞이합니다.</Lead>
+      <Eyebrow>PROFILE</Eyebrow>
+      <Title id="couple-intro-title">두 사람을 소개합니다.</Title>
       <Profiles>
-        <Profile>
-          <Portrait src={groomPhoto} alt="신랑 웨딩 사진" />
-          <Role>GROOM</Role>
-          <Name>{groom.name}</Name>
-        </Profile>
-        <Profile>
-          <Portrait src={bridePhoto} alt="신부 웨딩 사진" />
-          <Role>BRIDE</Role>
-          <Name>{bride.name}</Name>
-        </Profile>
+        {profiles.map((profile) => (
+          <Profile key={profile.role}>
+            <Portrait src={profile.photo} alt={profile.alt} />
+            <Role>{profile.role === 'GROOM' ? '신랑' : '신부'}</Role>
+            <Name>{profile.name}</Name>
+            <Description>{profile.description}</Description>
+          </Profile>
+        ))}
       </Profiles>
     </Section>
   );
@@ -53,21 +66,33 @@ const Title = styled.h2`
   font-weight: 400;
 `;
 
-const Lead = styled.p`
-  margin: 18px 0 34px;
-  color: #746862;
-  font-size: 0.92rem;
-  line-height: 1.9;
-`;
-
 const Profiles = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  margin-top: 46px;
 `;
 
 const Profile = styled.div`
-  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(110px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 20px;
+  align-items: center;
+  text-align: right;
+
+  &:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1.22fr) minmax(110px, 0.78fr);
+    text-align: left;
+  }
+
+  &:nth-of-type(even) img { grid-column: 2; grid-row: 1 / 4; }
+  &:nth-of-type(even) p, &:nth-of-type(even) h3 { grid-column: 1; }
+
+  @media (max-width: 390px) {
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 14px;
+  }
 `;
 
 const Portrait = styled.img`
@@ -77,18 +102,35 @@ const Portrait = styled.img`
   object-fit: cover;
   object-position: center 30%;
   border-radius: 3px;
+  grid-column: 1;
+  grid-row: 1 / 4;
 `;
 
 const Role = styled.p`
-  margin: 17px 0 6px;
+  margin: 0 0 6px;
   color: #92786d;
   font-size: 0.63rem;
   letter-spacing: 0.2em;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
 `;
 
 const Name = styled.p`
-  margin: 0;
+  margin: 0 0 10px;
   color: #332c29;
   font-family: HSSanTokki20-Regular, serif;
   font-size: 1.45rem;
+  grid-column: 2;
+  grid-row: 2;
+`;
+
+const Description = styled.p`
+  margin: 8px 0 0;
+  color: #665e58;
+  font-size: 0.78rem;
+  line-height: 1.85;
+  word-break: keep-all;
+  grid-column: 2;
+  grid-row: 3;
 `;

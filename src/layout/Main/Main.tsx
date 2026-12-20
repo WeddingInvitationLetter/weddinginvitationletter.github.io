@@ -1,10 +1,36 @@
+import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import data from 'data.json';
 import mainImg from '@/assets/images/01.jpg';
 
 const Main = () => {
   const { greeting } = data;
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const updateProgress = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / 340)));
+        frame = 0;
+      });
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const date = greeting.date ? new Date(greeting.date) : null;
+  const timeLabel = date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat('ko-KR', {
+        hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Seoul',
+      }).format(date)
+    : '';
   const dateLabel = date && !Number.isNaN(date.getTime())
     ? new Intl.DateTimeFormat('ko-KR', {
         year: 'numeric', month: 'long', day: 'numeric', weekday: 'long',
@@ -14,17 +40,24 @@ const Main = () => {
 
   return (
     <Hero>
-      <HeroImage src={mainImg} alt="웨딩 촬영 중인 신랑과 신부" />
-      <HeroShade />
-      <HeroCopy>
+      <PhotoStage>
+        <Photo
+          src={mainImg}
+          alt="웨딩 촬영 중인 신랑과 신부"
+          style={{ height: `max(300px, calc(76svh - ${scrollProgress * 250}px))` }}
+        />
+        <ScrollHint $isHidden={scrollProgress > 0.35} aria-hidden="true">
+          <span />SCROLL
+        </ScrollHint>
+      </PhotoStage>
+      <HeroCopy style={{ transform: `translateY(-${scrollProgress * 34}px)` }}>
         <Eyebrow>WE ARE GETTING MARRIED</Eyebrow>
         <Title>결혼합니다</Title>
         <Names>{greeting.host.groom.name} <span>·</span> {greeting.host.bride.name}</Names>
         <Rule />
-        <DateText>{dateLabel}</DateText>
+        <DateText>{dateLabel}{timeLabel ? ` · ${timeLabel}` : ''}</DateText>
         <Venue>{data.mapInfo.address1}</Venue>
       </HeroCopy>
-      <ScrollHint aria-hidden="true"><span />SCROLL</ScrollHint>
     </Hero>
   );
 };
@@ -33,107 +66,93 @@ export default Main;
 
 const Hero = styled.section`
   position: relative;
-  height: min(82svh, 760px);
-  min-height: 540px;
-  overflow: hidden;
-  background: #5b514b;
+  overflow: visible;
+  background: #fffefa;
 `;
 
-const HeroImage = styled.img`
-  position: absolute;
-  inset: 0;
+const PhotoStage = styled.div`
+  position: relative;
+`;
+
+const Photo = styled.img`
   display: block;
   width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  animation: hero-arrive 1.4s ease both;
-
-  @keyframes hero-arrive {
-    from { transform: scale(1.035); }
-    to { transform: scale(1); }
-  }
-`;
-
-const HeroShade = styled.div`
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(31, 27, 24, 0.04) 25%, rgba(31, 27, 24, 0.16) 48%, rgba(31, 27, 24, 0.72) 100%);
+  transition: height 90ms linear;
 `;
 
 const HeroCopy = styled.div`
-  position: absolute;
-  right: 28px;
-  bottom: 92px;
-  left: 28px;
-  color: #fffefa;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 34px 24px 40px;
+  color: #332c29;
   text-align: center;
-  animation: copy-arrive 800ms 120ms ease both;
-
-  @keyframes copy-arrive {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  transition: transform 90ms linear;
 `;
 
 const Eyebrow = styled.p`
-  margin: 0 0 16px;
-  font-size: 0.7rem;
-  letter-spacing: 0.26em;
+  margin: 0 0 12px;
+  color: #92786d;
+  font-size: 0.67rem;
+  letter-spacing: 0.24em;
 `;
 
 const Title = styled.h1`
   margin: 0;
   font-family: HSSanTokki20-Regular, serif;
-  font-size: clamp(2.8rem, 12vw, 4.4rem);
+  font-size: clamp(2.5rem, 10vw, 3.7rem);
   font-weight: 400;
-  line-height: 1.18;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.22);
+  line-height: 1.2;
 `;
 
 const Names = styled.p`
-  margin: 14px 0 0;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  margin: 12px 0 0;
+  color: #665e58;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
 
-  span { margin: 0 8px; opacity: 0.7; }
+  span { margin: 0 8px; color: #a0968e; }
 `;
 
 const Rule = styled.div`
-  width: 34px;
+  width: 32px;
   height: 1px;
-  margin: 22px auto 16px;
-  background: rgba(255, 254, 250, 0.72);
+  margin: 19px auto 14px;
+  background: #cbbab0;
 `;
 
 const DateText = styled.p`
   margin: 0;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
+  color: #514943;
+  font-size: 0.87rem;
 `;
 
 const Venue = styled.p`
   margin: 7px 0 0;
-  color: rgba(255, 254, 250, 0.82);
-  font-size: 0.82rem;
+  color: #887e77;
+  font-size: 0.8rem;
 `;
 
-const ScrollHint = styled.div`
+const ScrollHint = styled.div<{ $isHidden: boolean }>`
   position: absolute;
-  bottom: 25px;
-  left: 50%;
+  z-index: 2;
+  right: 18px;
+  bottom: 22px;
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: rgba(255, 254, 250, 0.8);
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
-  transform: translateX(-50%);
+  gap: 7px;
+  color: #fffefa;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  opacity: ${(props) => (props.$isHidden ? 0 : 0.9)};
+  transition: opacity 180ms ease;
 
   span {
     display: block;
     width: 1px;
-    height: 24px;
-    background: rgba(255, 254, 250, 0.65);
+    height: 19px;
+    background: currentColor;
   }
 `;
