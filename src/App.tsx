@@ -34,14 +34,17 @@ function App() {
   useEffect(() => {
     if (!isTransitioning) return;
 
+    const revealFrame = window.requestAnimationFrame(() => setHasEntered(true));
     const timeoutId = window.setTimeout(() => setIsIntroVisible(false), 1100);
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      window.cancelAnimationFrame(revealFrame);
+      window.clearTimeout(timeoutId);
+    };
   }, [isTransitioning]);
 
   const enterInvitation = () => {
     if (!isTransitioning) {
       setIsTransitioning(true);
-      setHasEntered(true);
     }
   };
 

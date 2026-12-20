@@ -12,7 +12,7 @@ const Wrapper = styled.section`
   border-bottom: 1px solid #e8e3dc;
 
   @media (max-width: 480px) {
-    padding: 34px 22px;
+    padding: 34px 28px;
   }
 `;
 

@@ -48,7 +48,7 @@ const Section = styled.section`
   padding: 68px 30px 72px;
   text-align: center;
 
-  @media (max-width: 480px) { padding: 58px 22px 62px; }
+  @media (max-width: 480px) { padding: 58px 28px 62px; }
 `;
 
 const Eyebrow = styled.p`

@@ -98,7 +98,7 @@ const HeroCopy = styled.div`
   position: absolute;
   z-index: 2;
   right: 24px;
-  bottom: 70px;
+  bottom: 42px;
   left: 24px;
   box-sizing: border-box;
   color: #fffefa;
@@ -154,7 +154,7 @@ const ScrollHint = styled.div<{ $isHidden: boolean }>`
   position: absolute;
   z-index: 2;
   right: 18px;
-  bottom: 22px;
+  top: 22px;
   display: flex;
   align-items: center;
   gap: 7px;

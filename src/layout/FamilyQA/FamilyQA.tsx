@@ -71,7 +71,7 @@ const Section = styled.section`
   background: #f7f5f1;
   text-align: center;
 
-  @media (max-width: 480px) { padding: 50px 22px 56px; }
+  @media (max-width: 480px) { padding: 50px 28px 56px; }
 `;
 
 const Eyebrow = styled.p`
