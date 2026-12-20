@@ -10,6 +10,7 @@ import Invitation from '@/layout/Invitation/Invitation.tsx';
 import Location from '@/layout/Location/Location.tsx';
 import Main from '@/layout/Main/Main.tsx';
 import data from 'data.json';
+import { IData } from '@/types/data.ts';
 
 function App() {
   const [isVisible, setIsVisible] = useState(false);
@@ -48,7 +49,7 @@ function App() {
         <Heading1>Gallery</Heading1>
         <GalleryWrap />
       </Wrapper>
-      {data.hostInfo.some((host) => host.accountInfo.length > 0) && (
+      {(data as IData).hostInfo.some((host) => host.accountInfo.length > 0) && (
         <Wrapper>
           <Heading1>마음 전하실 곳</Heading1>
           <Account />

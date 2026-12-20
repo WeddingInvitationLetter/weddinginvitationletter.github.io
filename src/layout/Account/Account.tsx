@@ -2,9 +2,10 @@ import styled from '@emotion/styled';
 import data from 'data.json';
 import AccountWrap from './AccountWrap.tsx';
 import Accordion from '@/components/Accordion.tsx';
+import { IData } from '@/types/data.ts';
 
 const Account = () => {
-  const { hostInfo } = data;
+  const { hostInfo } = data as IData;
   return (
     <HostInfoWrapper>
       {hostInfo.map((host) => {
