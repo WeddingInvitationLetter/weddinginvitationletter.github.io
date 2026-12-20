@@ -7,9 +7,10 @@ const RoundButton = styled.button`
   box-shadow: none;
   font-size: 0.9rem;
   cursor: pointer;
-  color: #44484d;
+  color: #66564e;
   text-decoration: none;
-  background-color: #e6ece1;
+  background-color: #f4f1ec;
+  border: 1px solid #e8e3dc;
 `.withComponent('a');
 
 export default RoundButton;

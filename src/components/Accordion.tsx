@@ -19,7 +19,7 @@ const Accordion = ({ title, children }: IAccordionProps) => {
         <p>{title}</p>
 
         <span>
-          <ExpandMore fill="#e88ca6" />
+          <ExpandMore fill="#92786d" />
         </span>
       </AccordionHeader>
 
@@ -32,7 +32,7 @@ export default Accordion;
 
 const AccordionWrapper = styled.div`
   font-family: HSSanTokki20-Regular, serif;
-  border: 1px solid #e6ece1;
+  border: 1px solid #e8e3dc;
   margin-bottom: 20px;
   border-radius: 8px;
   overflow: hidden;
@@ -43,7 +43,7 @@ const AccordionHeader = styled.div<{ isActive: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #e6ece1;
+  background-color: #f4f1ec;
   padding: 0 15px;
   cursor: pointer;
   & > p {

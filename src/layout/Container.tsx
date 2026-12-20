@@ -1,16 +1,13 @@
 import styled from '@emotion/styled';
 
 const Container = styled.div`
-  border: 30px solid transparent; /* 테두리의 초기 값 설정 */
-  border-image-source: url('/background.png'); /* 이미지 경로 설정 */
-  border-image-slice: 30% 49%; /* 이미지의 크기 설정 */
-  border-image-width: 280px; /* 테두리 이미지의 너비 설정 */
-  background-color: #ffffff;
-  width: 85vw;
-  margin: 0 auto;
-  
-  @media screen and (min-width: 500px) {
-      width: 500px;
-  }
+  box-sizing: border-box;
+  width: min(100%, 500px);
+  margin: 36px auto;
+  overflow: hidden;
+  border: 1px solid #e8e3dc;
+  border-radius: 4px;
+  background: #fffefa;
+  box-shadow: 0 18px 54px rgba(55, 46, 41, 0.1);
 `;
 export default Container;

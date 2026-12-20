@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefa" />
+      <stop offset="1" stop-color="#fbf9f5" />
+    </linearGradient>
+    <linearGradient id="photoShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.48" stop-color="#211c1a" stop-opacity="0" />
+      <stop offset="1" stop-color="#211c1a" stop-opacity="0.46" />
+    </linearGradient>
+    <clipPath id="photoClip"><rect x="205" y="205" width="490" height="505" rx="4" /></clipPath>
+    <filter id="shadow" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#544b45" flood-opacity="0.12" />
+    </filter>
+  </defs>
+  <rect width="900" height="1600" fill="#f0efeb" />
+  <rect x="160" y="55" width="580" height="1490" rx="4" fill="url(#paper)" stroke="#e8e3dc" filter="url(#shadow)" />
+  <text x="450" y="137" text-anchor="middle" fill="#87766e" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">THE WEDDING INVITATION</text>
+  <line x1="410" y1="165" x2="490" y2="165" stroke="#b8a79d" stroke-width="1" />
+  <image href="../src/assets/images/05.jpg" x="205" y="205" width="490" height="505" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" />
+  <rect x="205" y="205" width="490" height="505" rx="4" fill="url(#photoShade)" />
+  <text x="450" y="618" text-anchor="middle" fill="#fffdf9" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">OUR WEDDING DAY</text>
+  <text x="450" y="782" text-anchor="middle" fill="#332c29" font-family="Arial,sans-serif" font-size="34">신랑 이름 · 권민정</text>
+  <text x="450" y="833" text-anchor="middle" fill="#332c29" font-family="Arial,sans-serif" font-size="34">결혼합니다</text>
+  <line x1="410" y1="875" x2="490" y2="875" stroke="#c8b9ae" stroke-width="1" />
+  <text x="450" y="925" text-anchor="middle" fill="#746862" font-family="Arial,sans-serif" font-size="20">2026년 2월 12일 12:30</text>
+  <text x="450" y="962" text-anchor="middle" fill="#746862" font-family="Arial,sans-serif" font-size="18">소피텔 앰배서더 서울 페메종</text>
+  <line x1="235" y1="1030" x2="665" y2="1030" stroke="#e8e3dc" stroke-width="1" />
+  <text x="450" y="1095" text-anchor="middle" fill="#92786d" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">모시는 글</text>
+  <text x="450" y="1145" text-anchor="middle" fill="#554b46" font-family="Arial,sans-serif" font-size="17">서로에게 소중한 사람이 된 두 사람이</text>
+  <text x="450" y="1178" text-anchor="middle" fill="#554b46" font-family="Arial,sans-serif" font-size="17">이제 부부로서 첫걸음을 내딛습니다.</text>
+  <text x="450" y="1235" text-anchor="middle" fill="#554b46" font-family="Arial,sans-serif" font-size="17">귀한 걸음으로 축복해 주시면</text>
+  <text x="450" y="1268" text-anchor="middle" fill="#554b46" font-family="Arial,sans-serif" font-size="17">큰 기쁨으로 간직하겠습니다.</text>
+  <line x1="235" y1="1330" x2="665" y2="1330" stroke="#e8e3dc" stroke-width="1" />
+  <text x="450" y="1385" text-anchor="middle" fill="#92786d" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">GALLERY · 18 PHOTOS</text>
+  <rect x="285" y="1430" width="330" height="54" rx="27" fill="#8d756b" />
+  <text x="450" y="1465" text-anchor="middle" fill="#fffefa" font-family="Arial,sans-serif" font-size="17">사진 더 보기</text>
+</svg>

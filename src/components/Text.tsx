@@ -1,10 +1,12 @@
 import styled from '@emotion/styled';
 
 export const Heading1 = styled.p`
-  font-family: HSSanTokki20-Regular, serif;
-  font-size: 1.5rem;
-  margin: 10px;
-  color: #e88ca6;
+  font-family: SUITE-Regular, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 4px 0 22px;
+  color: #92786d;
   white-space: pre-line;
 `;
 
@@ -15,10 +17,11 @@ export const Heading2 = styled.p`
 `;
 
 export const PointTitle = styled.p`
-  font-family: HSSanTokki20-Regular, serif;
+  font-family: SUITE-Regular, sans-serif;
   line-height: 1;
   margin: 0;
-  color: #e88ca6;
+  color: #66564e;
+  font-weight: 600;
   white-space: pre-line;
 `;
 
