@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import type { TransitionEvent } from 'react';
 import styled from '@emotion/styled';
 import { Heading1 } from '@/components/Text.tsx';
 import Wrapper from '@/components/Wrapper.tsx';
@@ -16,6 +15,7 @@ import data from 'data.json';
 import { IData } from '@/types/data.ts';
 
 function App() {
+  const [isIntroVisible, setIsIntroVisible] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -28,12 +28,16 @@ function App() {
     };
   }, []);
 
-  const enterInvitation = () => {
-    if (!isTransitioning) setIsTransitioning(true);
-  };
+  useEffect(() => {
+    if (!isTransitioning) return;
 
-  const finishIntro = (event: TransitionEvent<HTMLElement>) => {
-    if (event.target === event.currentTarget && isTransitioning) {
+    const timeoutId = window.setTimeout(() => setIsIntroVisible(false), 1100);
+    return () => window.clearTimeout(timeoutId);
+  }, [isTransitioning]);
+
+  const enterInvitation = () => {
+    if (!isTransitioning) {
+      setIsTransitioning(true);
       setHasEntered(true);
     }
   };
@@ -85,11 +89,10 @@ function App() {
           </Container>
         </InvitationPage>
       )}
-      {!hasEntered && (
+      {isIntroVisible && (
         <IntroScreen
           isExiting={isTransitioning}
           onEnter={enterInvitation}
-          onExitComplete={finishIntro}
         />
       )}
     </>

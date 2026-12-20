@@ -1,19 +1,17 @@
 import styled from '@emotion/styled';
-import type { TransitionEvent } from 'react';
 import data from 'data.json';
 import mainImg from '@/assets/images/05.jpg';
 
 type IntroScreenProps = {
   isExiting: boolean;
   onEnter: () => void;
-  onExitComplete: (event: TransitionEvent<HTMLElement>) => void;
 };
 
-const IntroScreen = ({ isExiting, onEnter, onExitComplete }: IntroScreenProps) => {
+const IntroScreen = ({ isExiting, onEnter }: IntroScreenProps) => {
   const { greeting } = data;
 
   return (
-    <Screen $isExiting={isExiting} onTransitionEnd={onExitComplete}>
+    <Screen $isExiting={isExiting}>
       <Backdrop src={mainImg} alt="" />
       <Shade />
       <Content $isExiting={isExiting}>
@@ -48,6 +46,7 @@ const Screen = styled.main<{ $isExiting: boolean }>`
   background: #3c302c;
   opacity: ${(props) => (props.$isExiting ? 0 : 1)};
   transform: ${(props) => (props.$isExiting ? 'scale(1.045)' : 'scale(1)')};
+  pointer-events: ${(props) => (props.$isExiting ? 'none' : 'auto')};
   transition: opacity 850ms ease, transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
 `;
 
