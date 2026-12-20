@@ -9,12 +9,18 @@ import Guestbook from '@/layout/Guestbook/Guestbook.tsx';
 import Invitation from '@/layout/Invitation/Invitation.tsx';
 import Location from '@/layout/Location/Location.tsx';
 import Main from '@/layout/Main/Main.tsx';
+import IntroScreen from '@/layout/Intro/IntroScreen.tsx';
 import data from 'data.json';
 import { IData } from '@/types/data.ts';
 
 function App() {
+  const [hasEntered, setHasEntered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const galleryRef = useRef(null);
+
+  if (!hasEntered) {
+    return <IntroScreen onEnter={() => setHasEntered(true)} />;
+  }
 
   useEffect(() => {
     window.addEventListener('scroll', checkScrollPosition);
