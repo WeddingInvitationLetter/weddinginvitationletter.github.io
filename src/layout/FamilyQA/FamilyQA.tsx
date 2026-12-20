@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { createPortal } from 'react-dom';
+import data from 'data.json';
 
 const FamilyQA = () => {
   const [isOpen, setIsOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const copy = data.familyQA;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -26,11 +28,11 @@ const FamilyQA = () => {
   return (
     <>
       <Section aria-labelledby="family-qa-title">
-        <Eyebrow>WHY A FAMILY CEREMONY</Eyebrow>
-        <Title id="family-qa-title">가족식으로 준비한 이유</Title>
-        <Question>저희가 가족식을 선택한 이유가 궁금하신가요?</Question>
+        <Eyebrow>{copy.eyebrow}</Eyebrow>
+        <Title id="family-qa-title">{copy.title}</Title>
+        <Question>{copy.question}</Question>
         <OpenButton type="button" onClick={() => setIsOpen(true)}>
-          우리의 이야기를 들려드릴게요 <span aria-hidden="true">↗</span>
+          {copy.buttonText} <span aria-hidden="true">↗</span>
         </OpenButton>
       </Section>
 
@@ -42,18 +44,13 @@ const FamilyQA = () => {
             <CloseButton ref={closeButtonRef} type="button" aria-label="닫기" onClick={() => setIsOpen(false)}>
               ×
             </CloseButton>
-            <DialogEyebrow>OUR ANSWER</DialogEyebrow>
-            <DialogTitle id="family-answer-title">가족식으로 준비한 이유</DialogTitle>
+            <DialogEyebrow>{copy.modalEyebrow}</DialogEyebrow>
+            <DialogTitle id="family-answer-title">{copy.modalTitle}</DialogTitle>
             <Divider />
             <QuestionLabel>Q.</QuestionLabel>
-            <QuestionText>가족들과 조용히 예식을 올리기로 한 이유는 무엇인가요?</QuestionText>
+            <QuestionText>{copy.modalQuestion}</QuestionText>
             <AnswerLabel>A.</AnswerLabel>
-            <Answer>
-              저희 두 사람이 새 출발의 첫걸음을 내딛습니다. 고마운 분들을 모시고
-              기쁨을 나누는 것이 도리이지만 가족들과 함께하는 조용한 결혼식을 올립니다.
-              함께 모시지 못한 점 깊은 양해를 구합니다. 앞으로 함께 걸어갈 저희의 시작을
-              축복해주시면 행복하게 잘 사는 모습으로 보답하겠습니다.
-            </Answer>
+            <Answer>{copy.answer}</Answer>
           </Dialog>
         </Backdrop>,
         document.body,
@@ -206,4 +203,5 @@ const Answer = styled.p`
   font-size: 0.9rem;
   line-height: 2;
   word-break: keep-all;
+  white-space: pre-line;
 `;

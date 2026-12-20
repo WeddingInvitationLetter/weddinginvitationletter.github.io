@@ -5,18 +5,19 @@ import bridePhoto from '@/assets/images/03.jpg';
 
 const CoupleIntro = () => {
   const { groom, bride } = data.greeting.host;
+  const copy = data.coupleIntro;
   const profiles = [
     {
       role: 'GROOM',
       name: groom.name,
-      description: '느리지만 확실한 사람. 한 번 마음먹으면 끝까지 가고 필요한 순간에 늘 먼저 서 있는 사람과 평생을 함께하려 합니다.',
+      description: copy.groomDescription,
       photo: groomPhoto,
       alt: '신랑 웨딩 사진',
     },
     {
       role: 'BRIDE',
       name: bride.name,
-      description: '웃음이 먼저인 사람. 지나가는 하루도 이야기로 만들고 사소한 것에 기뻐할 줄 아는 사람과 평생을 함께하려 합니다.',
+      description: copy.brideDescription,
       photo: bridePhoto,
       alt: '신부 웨딩 사진',
     },
@@ -24,8 +25,8 @@ const CoupleIntro = () => {
 
   return (
     <Section aria-labelledby="couple-intro-title">
-      <Eyebrow>PROFILE</Eyebrow>
-      <Title id="couple-intro-title">두 사람을 소개합니다.</Title>
+      <Eyebrow>{copy.eyebrow}</Eyebrow>
+      <Title id="couple-intro-title">{copy.title}</Title>
       <Profiles>
         {profiles.map((profile) => (
           <Profile key={profile.role}>
@@ -131,6 +132,7 @@ const Description = styled.p`
   font-size: 0.78rem;
   line-height: 1.85;
   word-break: keep-all;
+  white-space: pre-line;
   grid-column: 2;
   grid-row: 3;
 `;
