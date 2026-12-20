@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import type { TransitionEvent } from 'react';
+import styled from '@emotion/styled';
 import { Heading1 } from '@/components/Text.tsx';
 import Wrapper from '@/components/Wrapper.tsx';
 import Account from '@/layout/Account/Account.tsx';
@@ -15,12 +17,9 @@ import { IData } from '@/types/data.ts';
 
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const galleryRef = useRef(null);
-
-  if (!hasEntered) {
-    return <IntroScreen onEnter={() => setHasEntered(true)} />;
-  }
 
   useEffect(() => {
     window.addEventListener('scroll', checkScrollPosition);
@@ -28,6 +27,16 @@ function App() {
       window.removeEventListener('scroll', checkScrollPosition);
     };
   }, []);
+
+  const enterInvitation = () => {
+    if (!isTransitioning) setIsTransitioning(true);
+  };
+
+  const finishIntro = (event: TransitionEvent<HTMLElement>) => {
+    if (event.target === event.currentTarget && isTransitioning) {
+      setHasEntered(true);
+    }
+  };
 
   const checkScrollPosition = () => {
     if (galleryRef.current) {
@@ -43,35 +52,54 @@ function App() {
   };
 
   return (
-    <Container>
-      <Wrapper>
-        <Main />
-      </Wrapper>
-      <Wrapper>
-        <Heading1>모시는 글</Heading1>
-        <Invitation />
-      </Wrapper>
-      <Wrapper ref={galleryRef}>
-        <Heading1>Gallery</Heading1>
-        <GalleryWrap />
-      </Wrapper>
-      {(data as IData).hostInfo.some((host) => host.accountInfo.length > 0) && (
-        <Wrapper>
-          <Heading1>마음 전하실 곳</Heading1>
-          <Account />
-        </Wrapper>
+    <>
+      {(isTransitioning || hasEntered) && (
+        <InvitationPage $isRevealed={hasEntered}>
+          <Container>
+            <Wrapper>
+              <Main />
+            </Wrapper>
+            <Wrapper>
+              <Heading1>모시는 글</Heading1>
+              <Invitation />
+            </Wrapper>
+            <Wrapper ref={galleryRef}>
+              <Heading1>Gallery</Heading1>
+              <GalleryWrap />
+            </Wrapper>
+            {(data as IData).hostInfo.some((host) => host.accountInfo.length > 0) && (
+              <Wrapper>
+                <Heading1>마음 전하실 곳</Heading1>
+                <Account />
+              </Wrapper>
+            )}
+            <Wrapper>
+              <Heading1>오시는 길</Heading1>
+              <Location />
+            </Wrapper>
+            <Wrapper>
+              <Heading1>신랑 신부에게</Heading1>
+              <Guestbook />
+            </Wrapper>
+            <FloatingBar isVisible={isVisible} />
+          </Container>
+        </InvitationPage>
       )}
-      <Wrapper>
-        <Heading1>오시는 길</Heading1>
-        <Location />
-      </Wrapper>
-      <Wrapper>
-        <Heading1>신랑 신부에게</Heading1>
-        <Guestbook />
-      </Wrapper>
-      <FloatingBar isVisible={isVisible} />
-    </Container>
+      {!hasEntered && (
+        <IntroScreen
+          isExiting={isTransitioning}
+          onEnter={enterInvitation}
+          onExitComplete={finishIntro}
+        />
+      )}
+    </>
   );
 }
+
+const InvitationPage = styled.div<{ $isRevealed: boolean }>`
+  opacity: ${(props) => (props.$isRevealed ? 1 : 0)};
+  transform: ${(props) => (props.$isRevealed ? 'translateY(0)' : 'translateY(18px)')};
+  transition: opacity 700ms ease, transform 700ms ease;
+`;
 
 export default App;
