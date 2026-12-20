@@ -67,8 +67,8 @@ const CommentForm = () => {
       setStatus('이름은 40자, 메시지는 500자 이내로 입력해 주세요.');
       return;
     }
-    if (!firebaseConfigured || !firebaseAuth || !realtimeDb || !emailConfigured) {
-      setStatus('Firebase와 EmailJS 설정이 아직 완료되지 않았습니다.');
+    if (!firebaseConfigured || !firebaseAuth || !realtimeDb) {
+      setStatus('방명록 저장 설정이 준비되지 않았습니다. GitHub Actions의 Firebase 변수를 확인해 주세요.');
       return;
     }
 
@@ -83,7 +83,9 @@ const CommentForm = () => {
         createdAt,
       });
 
-      try {
+      if (!emailConfigured) {
+        setStatus('메시지는 방명록에 등록됐습니다. 이메일 설정이 없어 알림은 전달되지 않았습니다.');
+      } else try {
         const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -113,7 +115,12 @@ const CommentForm = () => {
     }
   };
 
-  const isConfigured = firebaseConfigured && emailConfigured;
+  const isFirebaseReady = firebaseConfigured && Boolean(realtimeDb);
+  const readyMessage = isFirebaseReady
+    ? emailConfigured
+      ? '등록한 메시지는 모든 방문자에게 보이며 신랑·신부에게 이메일로 전달됩니다.'
+      : '등록한 메시지는 모든 방문자에게 표시됩니다. 이메일 알림 설정은 아직 필요합니다.'
+    : '이름과 메시지를 입력할 수 있습니다. 등록을 위해서는 Firebase 설정이 필요합니다.';
 
   return (
     <>
@@ -126,7 +133,7 @@ const CommentForm = () => {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
-          disabled={!isConfigured || isSending}
+          disabled={isSending}
         />
         <MessageInput
           placeholder="메시지"
@@ -135,7 +142,7 @@ const CommentForm = () => {
           required
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          disabled={!isConfigured || isSending}
+          disabled={isSending}
         />
         <Honeypot
           aria-hidden="true"
@@ -144,15 +151,13 @@ const CommentForm = () => {
           value={website}
           onChange={(event) => setWebsite(event.target.value)}
         />
-        <SubmitButton type="submit" disabled={!isConfigured || isSending}>
+        <SubmitButton type="submit" disabled={isSending}>
           {isSending ? '등록 중…' : '등록'}
         </SubmitButton>
       </FormWrapper>
       <Status role="status">
         {status ||
-          (isConfigured
-            ? '등록한 메시지는 모든 방문자에게 보이며 신랑·신부에게 이메일로 전달됩니다.'
-            : 'Firebase와 EmailJS 설정을 완료하면 방명록을 사용할 수 있습니다.')}
+          readyMessage}
       </Status>
       <MessageList aria-live="polite">
         {messages.map((item) => (
