@@ -1,34 +1,119 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
+import {
+  limitToLast,
+  onValue,
+  orderByChild,
+  push,
+  query,
+  ref,
+} from 'firebase/database';
+import { signInAnonymously } from 'firebase/auth';
+import { firebaseAuth, firebaseConfigured, realtimeDb } from '../../firebase.ts';
 
-type Message = { name: string; message: string; createdAt: string };
-const STORAGE_KEY = 'wedding-invitation-guestbook';
+type Message = { id: string; name: string; message: string; createdAt: number };
 
-const readMessages = (): Message[] => {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as Message[];
-  } catch {
-    return [];
-  }
+const emailConfig = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 };
+const emailConfigured = Object.values(emailConfig).every(Boolean);
 
 const CommentForm = () => {
-  const [name, setName] = useState<string>('');
-  const [message, setMessage] = useState<string>('');
-  const [messages, setMessages] = useState<Message[]>(readMessages);
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState('');
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!name.trim() || !message.trim()) {
-      alert('이름과 메시지를 채워주세요. 🥹');
-    } else {
-      const next = [{ name: name.trim(), message: message.trim(), createdAt: new Date().toLocaleDateString('ko-KR') }, ...messages];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setMessages(next);
+  useEffect(() => {
+    if (!realtimeDb) return;
+
+    const messagesQuery = query(
+      ref(realtimeDb, 'guestbook'),
+      orderByChild('createdAt'),
+      limitToLast(100),
+    );
+
+    return onValue(
+      messagesQuery,
+      (snapshot) => {
+        const next: Message[] = [];
+        snapshot.forEach((child) => {
+          const value = child.val() as Omit<Message, 'id'>;
+          if (child.key && value?.name && value?.message && value?.createdAt) {
+            next.push({ id: child.key, ...value });
+          }
+        });
+        setMessages(next.sort((a, b) => b.createdAt - a.createdAt));
+      },
+      () => setStatus('방명록을 불러오지 못했습니다. Firebase 설정과 데이터베이스 규칙을 확인해 주세요.'),
+    );
+  }, []);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (website) return;
+
+    const cleanName = name.trim();
+    const cleanMessage = message.trim();
+    if (!cleanName || !cleanMessage) {
+      setStatus('이름과 메시지를 입력해 주세요.');
+      return;
+    }
+    if (cleanName.length > 40 || cleanMessage.length > 500) {
+      setStatus('이름은 40자, 메시지는 500자 이내로 입력해 주세요.');
+      return;
+    }
+    if (!firebaseConfigured || !firebaseAuth || !realtimeDb || !emailConfigured) {
+      setStatus('Firebase와 EmailJS 설정이 아직 완료되지 않았습니다.');
+      return;
+    }
+
+    setIsSending(true);
+    setStatus('');
+    try {
+      if (!firebaseAuth.currentUser) await signInAnonymously(firebaseAuth);
+      const createdAt = Date.now();
+      await push(ref(realtimeDb, 'guestbook'), {
+        name: cleanName,
+        message: cleanMessage,
+        createdAt,
+      });
+
+      try {
+        const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: emailConfig.serviceId,
+            template_id: emailConfig.templateId,
+            user_id: emailConfig.publicKey,
+            template_params: {
+              from_name: cleanName,
+              message: cleanMessage,
+              sent_at: new Date(createdAt).toLocaleString('ko-KR'),
+            },
+          }),
+        });
+        if (!response.ok) throw new Error('EmailJS request failed');
+        setStatus('메시지를 등록하고 신랑·신부에게 전달했습니다. 💌');
+      } catch {
+        setStatus('메시지는 공개 방명록에 등록됐지만 이메일 알림은 보내지 못했습니다.');
+      }
+
       setName('');
       setMessage('');
+    } catch {
+      setStatus('메시지를 등록하지 못했습니다. Firebase 설정과 보안 규칙을 확인해 주세요.');
+    } finally {
+      setIsSending(false);
     }
   };
+
+  const isConfigured = firebaseConfigured && emailConfigured;
 
   return (
     <>
@@ -37,24 +122,44 @@ const CommentForm = () => {
           placeholder="이름"
           aria-label="이름"
           type="text"
+          maxLength={40}
+          required
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(event) => setName(event.target.value)}
+          disabled={!isConfigured || isSending}
         />
         <MessageInput
           placeholder="메시지"
           aria-label="메시지"
+          maxLength={500}
+          required
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(event) => setMessage(event.target.value)}
+          disabled={!isConfigured || isSending}
         />
-        <SubmitButton type="submit">등록</SubmitButton>
+        <Honeypot
+          aria-hidden="true"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+        />
+        <SubmitButton type="submit" disabled={!isConfigured || isSending}>
+          {isSending ? '등록 중…' : '등록'}
+        </SubmitButton>
       </FormWrapper>
-      <LocalNotice>축하 메시지는 현재 사용 중인 기기에만 저장됩니다.</LocalNotice>
-      <MessageList>
-        {messages.map((item, index) => (
-          <MessageItem key={`${item.createdAt}-${index}`}>
+      <Status role="status">
+        {status ||
+          (isConfigured
+            ? '등록한 메시지는 모든 방문자에게 보이며 신랑·신부에게 이메일로 전달됩니다.'
+            : 'Firebase와 EmailJS 설정을 완료하면 방명록을 사용할 수 있습니다.')}
+      </Status>
+      <MessageList aria-live="polite">
+        {messages.map((item) => (
+          <MessageItem key={item.id}>
             <MessageHeading>
               {item.name}
-              <MessageDate>{item.createdAt}</MessageDate>
+              <MessageDate>{new Date(item.createdAt).toLocaleDateString('ko-KR')}</MessageDate>
             </MessageHeading>
             <MessageText>{item.message}</MessageText>
           </MessageItem>
@@ -100,6 +205,14 @@ const MessageInput = styled.textarea`
   font-weight: 300;
 `;
 
+const Honeypot = styled.input`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+`;
+
 const SubmitButton = styled.button`
   width: 100%;
   padding: 6px 12px;
@@ -111,9 +224,13 @@ const SubmitButton = styled.button`
   font-family: inherit;
   font-weight: inherit;
   color: inherit;
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
 `;
 
-const LocalNotice = styled.p`
+const Status = styled.p`
   margin: 8px 0;
   color: #867b78;
   font-size: 0.8rem;

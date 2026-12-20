@@ -21,7 +21,11 @@ const LoadedKakaoMap = ({ appKey }: { appKey: string }) => {
   });
 
   if (error) {
-    return <div>카카오맵을 불러오는데 실패했습니다.</div>;
+    return (
+      <MapError role="status">
+        카카오 지도 인증에 실패했습니다. JavaScript 키와 등록 도메인, 카카오맵 사용 설정을 확인해 주세요.
+      </MapError>
+    );
   }
 
   return (
@@ -43,6 +47,20 @@ const MapNotice = styled.div`
   color: #746a68;
   background: #f5f0ee;
   font-size: 0.9rem;
+`;
+
+const MapError = styled.div`
+  display: grid;
+  width: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 24px;
+  color: #746a68;
+  background: #f5f0ee;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
 `;
 
 export default KakaoMap;
