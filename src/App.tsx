@@ -4,6 +4,9 @@ import { Heading1 } from '@/components/Text.tsx';
 import Wrapper from '@/components/Wrapper.tsx';
 import Account from '@/layout/Account/Account.tsx';
 import Container from '@/layout/Container.tsx';
+import CoupleIntro from '@/layout/CoupleIntro/CoupleIntro.tsx';
+import Countdown from '@/layout/Countdown/Countdown.tsx';
+import FamilyQA from '@/layout/FamilyQA/FamilyQA.tsx';
 import FloatingBar from '@/layout/FloatingBar/FloatingBar.tsx';
 import GalleryWrap from '@/layout/Gallery/GalleryWrap.tsx';
 import Guestbook from '@/layout/Guestbook/Guestbook.tsx';
@@ -60,13 +63,13 @@ function App() {
       {(isTransitioning || hasEntered) && (
         <InvitationPage $isRevealed={hasEntered}>
           <Container>
-            <Wrapper>
-              <Main />
-            </Wrapper>
+            <Main />
             <Wrapper>
               <Heading1>모시는 글</Heading1>
               <Invitation />
             </Wrapper>
+            <CoupleIntro />
+            <FamilyQA />
             <Wrapper ref={galleryRef}>
               <Heading1>Gallery</Heading1>
               <GalleryWrap />
@@ -81,6 +84,7 @@ function App() {
               <Heading1>오시는 길</Heading1>
               <Location />
             </Wrapper>
+            <Countdown />
             <Wrapper>
               <Heading1>신랑 신부에게</Heading1>
               <Guestbook />
